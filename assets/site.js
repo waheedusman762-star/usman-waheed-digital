@@ -60,3 +60,23 @@ const tl=$$('.toc a');if(tl.length){const hs=tl.map(a=>$(a.getAttribute('href'))
 // year
 $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
 })();
+
+/* GA4 conversion events */
+(function(){
+  function ev(n,p){try{window.gtag&&gtag('event',n,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');if(!a)return;
+    var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,60),loc=location.pathname;
+    if(/wa\.me/.test(h))ev('whatsapp_click',{link_text:t,page:loc});
+    else if(/^mailto:/.test(h))ev('email_click',{link_text:t,page:loc});
+    else if(/^tel:/.test(h))ev('phone_click',{link_text:t,page:loc});
+    else if(/\.pdf$/i.test(h))ev('portfolio_pdf_download',{page:loc});
+    else if(/#contact$/.test(h)||/audit/i.test(t))ev('free_audit_click',{link_text:t,page:loc});
+  },true);
+  if(/\/blog\/.+/.test(location.pathname)){
+    var sent={};addEventListener('scroll',function(){
+      var d=document.documentElement,p=(scrollY+innerHeight)/d.scrollHeight*100;
+      [50,90].forEach(function(m){if(p>=m&&!sent[m]){sent[m]=1;ev(m===90?'article_read_complete':'article_read_half',{page:location.pathname})}});
+    },{passive:true});
+  }
+})();
