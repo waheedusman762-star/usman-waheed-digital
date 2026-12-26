@@ -80,3 +80,15 @@ $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
     },{passive:true});
   }
 })();
+
+/* reels: custom play button, one reel at a time */
+document.querySelectorAll('.reel').forEach(function(r){
+  var v=r.querySelector('video'),b=r.querySelector('.reel-play'); if(!v||!b) return;
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.reel video').forEach(function(o){if(o!==v){o.pause();}});
+    v.setAttribute('controls','');r.classList.add('playing');v.play();
+    if(window.gtag) gtag('event','reel_play',{reel:v.getAttribute('src')});
+  });
+  v.addEventListener('pause',function(){ if(v.currentTime<0.2||v.ended){r.classList.remove('playing');v.removeAttribute('controls');} });
+  v.addEventListener('ended',function(){r.classList.remove('playing');v.removeAttribute('controls');v.currentTime=0;});
+});
