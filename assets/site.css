@@ -418,3 +418,42 @@ p{text-wrap:pretty}
 .pull{font-family:var(--sans);font-style:normal;font-weight:700;letter-spacing:-.02em;font-size:clamp(22px,2.2vw,28px)}
 .steps i{font-family:var(--disp);font-style:normal;font-size:30px;letter-spacing:.04em}
 .cred .badge{font-family:var(--disp);font-size:28px}
+
+/* ===== v20261226: multi-page SEO build ===== */
+.rel{margin-top:2.4em;border-top:1px solid var(--hair);padding-top:1.6em;display:grid;gap:10px}
+.rel>b{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.prose .rel a{display:block;text-decoration:none;color:var(--txt);border:1px solid var(--hair);border-radius:14px;padding:14px 18px;background:var(--card);transition:border-color .3s,transform .3s;font-weight:600}
+.prose .rel a:hover{border-color:var(--gold);transform:translateX(4px)}
+.rel a span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:2px}
+.svc-grid,.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:0!important}
+.prose .svc-card,.prose .case-card{display:block;text-decoration:none;color:var(--txt);border:1px solid var(--hair);border-radius:18px;padding:22px;background:var(--card);transition:border-color .3s,transform .3s}
+.prose .svc-card:hover,.prose .case-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.svc-card span{font-family:var(--disp);color:var(--gold);font-size:22px}
+.svc-card b{display:block;font-size:20px;line-height:1.2;margin:6px 0 8px}
+.svc-card p{font-size:15px;line-height:1.5;color:var(--mut);margin:0}
+.svc-card i,.case-card i{display:block;font-style:normal;color:var(--gold);font-size:14px;margin-top:12px}
+.prose .case-card{padding:0;overflow:hidden}
+.case-card img{width:100%;height:170px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--hair)}
+.case-card div{padding:18px 20px 20px}
+.case-card span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.case-card b{display:block;font-size:21px;margin-top:4px}
+.case-card small{display:block;color:var(--mut);font-size:14px}
+.case-card em{display:block;font-style:normal;font-family:var(--disp);font-size:38px;color:var(--gold2);margin-top:12px;line-height:1}
+.case-card i{color:var(--mut);margin-top:4px}
+.two-img{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two-img img{width:100%;height:auto;border-radius:12px;border:1px solid var(--hair)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid var(--line);border-radius:20px;padding:24px;background:radial-gradient(120% 140% at 100% 0,rgba(227,181,91,.14),transparent 60%),var(--card)}
+.calc-in{display:grid;gap:12px}
+.calc label{display:grid;gap:6px;font-size:14px;color:var(--mut);font-weight:600}
+.calc input,.calc select{font:inherit;font-size:17px;color:var(--txt);background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:10px;padding:11px 12px;width:100%}
+.calc input:focus,.calc select:focus{outline:none;border-color:var(--gold)}
+.calc select option{color:#111}
+.calc-out{display:grid;gap:10px;align-content:start}
+.calc-out div{border:1px solid var(--hair);border-radius:14px;padding:14px 16px}
+.calc-out span{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.calc-out b{display:block;font-family:var(--disp);font-size:36px;color:var(--txt);line-height:1.1;margin-top:4px}
+.calc-out .hl{border-color:var(--gold);background:rgba(227,181,91,.08)}
+.calc-out .hl b{color:var(--gold2);font-size:44px}
+.calc-out small{font-size:13px;color:var(--dim);line-height:1.45}
+.svc .more-link{display:inline-block;margin-top:14px;color:var(--gold);font-weight:600;font-size:15px}
+@media(max-width:980px){.svc-grid,.case-grid,.calc,.two-img{grid-template-columns:1fr}.calc-out .hl b{font-size:38px}}
